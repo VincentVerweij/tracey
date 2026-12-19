@@ -108,9 +108,15 @@ Any time without a recorded presence span is `Untracked`, including all time
 before presence recording began, and on today, also the rest of the day after
 now. Such time is not told apart from Tracey not running.
 
-**Idle** (for presence) — no input for `inactivity_timeout_seconds`. An idle
-`Away` span starts at the last input (`idle_since`), not when the threshold is
-crossed, so away-time shorter than the threshold stays `Present`.
+**Idle** (for presence) — no input and no [microphone use](#microphone-in-use)
+for `inactivity_timeout_seconds`. An idle `Away` span starts at `idle_since`,
+not when the threshold is crossed, so away-time shorter than the threshold
+stays `Present`. The idle prompt uses the same `idle_since`.
+
+**`idle_since`** — the later of the last input and the moment
+[microphone use ends](#microphone-in-use). Microphone use does not count while
+`Locked`: locking is the user stepping away, so idle runs through a lock even
+if an app keeps capturing.
 
 **Away cause** — why a span is `Away`: `Locked` or idle. `Locked` wins when
 both hold, and a change of cause splits the span. The cause never changes the
@@ -154,9 +160,11 @@ but dictation, voice recording and sitting in a voice channel count too. The
 term names what is observed, not what the user is doing.
 _Avoid_: Call (as the domain term), meeting, on a call
 
-**Microphone use ends**: the first moment the microphone is no longer in use.
-There is no grace period. Idle starts at the later of the last input and this
-moment.
+**Microphone use ends**: the last moment the microphone was seen in use, once a
+later look finds it no longer in use. Microphone use is only seen when someone
+looks, so this is at most one look before the real end. After a gap, such as
+sleep, it stays before the gap. There is no grace period. Idle starts at the
+later of the last input and this moment.
 
 ### Retired terms
 
