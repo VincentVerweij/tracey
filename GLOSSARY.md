@@ -140,3 +140,26 @@ observed, not how it was interpreted.
   span.
 - **"Active" as an internal state name**: it is only the UI word for
   `Present`. "Active" already means a running timer in code.
+
+---
+
+## Microphone in use
+
+Settled by [ADR-0007](docs/adr/0007-microphone-in-use-counts-as-presence.md).
+
+**Microphone in use**: another app is capturing audio from a microphone on this
+device. "Another app" means any app other than Tracey. It counts as presence: idle
+does not start while the microphone is in use. The motivating case is a call,
+but dictation, voice recording and sitting in a voice channel count too. The
+term names what is observed, not what the user is doing.
+_Avoid_: Call (as the domain term), meeting, on a call
+
+**Microphone use ends**: the first moment the microphone is no longer in use.
+There is no grace period. Idle starts at the later of the last input and this
+moment.
+
+### Retired terms
+
+- **"Call"**: charting shorthand from map #146. It survives only as the
+  motivating example. Say *microphone in use*, because nothing checks that a
+  call is actually happening.
